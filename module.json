@@ -1,0 +1,44 @@
+{
+  "id": "meta-core",
+  "requires": [],
+  "assets": [
+    {
+      "file": "core-onto.ttl",
+      "namespace": "https://meta.linked.archi/core#"
+    },
+    {
+      "file": "core-shapes.ttl",
+      "namespace": "https://meta.linked.archi/core-shapes#"
+    },
+    {
+      "file": "core-vis-onto.ttl",
+      "namespace": "https://meta.linked.archi/core-vis#"
+    },
+    {
+      "file": "core-vis-shapes.ttl",
+      "namespace": "https://meta.linked.archi/core-vis-shapes#"
+    },
+    {
+      "file": "core-notation.ttl",
+      "namespace": "https://meta.linked.archi/core-notation#"
+    },
+    {
+      "file": "core-viewpoints.ttl",
+      "namespace": "https://meta.linked.archi/core-viewpoints#"
+    },
+    {
+      "file": "core-deliverable-templates.ttl",
+      "namespace": "https://meta.linked.archi/core-deliverable-templates#"
+    },
+    {
+      "file": "core-questions.ttl",
+      "namespace": "https://meta.linked.archi/core-questions#"
+    }
+  ],
+  "staticAssets": [
+    {
+      "directory": "icons/markers",
+      "mount": "/core-vis/markers/"
+    }
+  ]
+}
