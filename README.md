@@ -15,4 +15,6 @@ Core provides the shared RDF vocabulary for architecture models, their diagrams,
 
 All `owl:imports` in these files can be resolved from the local sources. [`module.json`](module.json) lists their canonical namespaces and the site mount for the [shared marker SVGs](icons/markers/). The RDF headers record each asset's version.
 
+Changes follow the [contributor rules](https://github.com/linked-archi/meta-index/blob/main/AGENTS.md) of `meta-index`, which validates these files and builds [meta.linked.archi](https://meta.linked.archi/) from them.
+
 See [presentation metadata for metamodel authors](presentation-metadata.md) for SHACL groups, field order, and labels. See the [licence notes](LICENSE.md) for per-asset terms.
