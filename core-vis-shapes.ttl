@@ -1022,15 +1022,17 @@ BottomRight, Fill).'''@en ;
         sh:select   """
             SELECT $this ?end ?overlay
             WHERE {
-                # Each branch whole, the overlay's member first: see NestedNodeShape on engines that
-                # evaluate a union on its own.
+                # Each branch whole, and from the line: an engine that evaluates a branch for one line
+                # at a time, its patterns in the order written (Oxigraph does), reads every overlay's
+                # members for every line when they come first, which took 76 s on a model of seventeen
+                # thousand lines with a thousand of them. See NestedNodeShape on the union.
                 {
-                    ?end arch-vis:inOverlay ?overlay .
                     $this arch-vis:source ?end .
+                    ?end arch-vis:inOverlay ?overlay .
                     FILTER NOT EXISTS { $this arch-vis:inOverlay ?overlay }
                 } UNION {
-                    ?end arch-vis:inOverlay ?overlay .
                     $this arch-vis:target ?end .
+                    ?end arch-vis:inOverlay ?overlay .
                     FILTER NOT EXISTS { $this arch-vis:inOverlay ?overlay }
                 }
             }
@@ -1051,13 +1053,14 @@ BottomRight, Fill).'''@en ;
         sh:select   """
             SELECT $this ?container ?overlay
             WHERE {
+                # Each branch from the node, as OverlayLineShape's from the line.
                 {
-                    $this arch-vis:inOverlay ?overlay .
                     $this arch-vis:inNode ?container .
+                    $this arch-vis:inOverlay ?overlay .
                     FILTER NOT EXISTS { ?container arch-vis:inOverlay ?overlay }
                 } UNION {
-                    ?container arch-vis:inOverlay ?overlay .
                     $this arch-vis:inNode ?container .
+                    ?container arch-vis:inOverlay ?overlay .
                     FILTER NOT EXISTS { $this arch-vis:inOverlay ?overlay }
                 }
             }
