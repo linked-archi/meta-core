@@ -23,7 +23,7 @@ Provides vocabulary for diagram interchange (nodes, links, bounds) and visual st
 (colors, fonts, shapes, icons). Used both at the instance level (diagram elements) and
 at the type level (default notation for model concepts via NotationSet).'''@en ;
     dcterms:issued       "2019-03-17"^^xsd:date ;
-    dcterms:modified     "2026-12-09"^^xsd:date ;
+    dcterms:modified     "2026-12-19"^^xsd:date ;
     dcterms:publisher    <https://linked.archi> ;
     dcterms:publisher    "Linked.Archi"@en ;
     dcterms:title        "Core Linked.Archi Ontology for Diagrams and Visual Notation"@en ;
@@ -1214,6 +1214,10 @@ Visual layout:
 
 Requires: iconSymbol MUST be present. If absent, fall back to ShapeOnly with warning.
 Used by: AWS Architecture Icons, Azure service icons, GCP icons, Kubernetes.
+
+Where the style a diagram element is drawn with says an arch-vis:textPosition, its label goes over
+the icon instead, inside its bounds — from their top, in their middle or at their bottom — and
+arch-vis:textAlignment places the label across, below the icon or over it.
 
 The icon of a diagram element drawn so, in this order: the arch-vis:iconSymbol of its own style (for the
 presentation context shown, else for every context); its model element's picture for that context —
